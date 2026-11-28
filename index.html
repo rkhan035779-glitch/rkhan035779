@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -171,14 +172,14 @@ h1 span{color:#ffca39}
 footer{background:#031a38;color:white;padding:25px 0;text-align:center}
 .foot-actions{display:flex;justify-content:center;gap:25px;margin-top:15px;font-weight:bold}
 
-.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:100;align-items:center;justify-content:center;padding:15px}
+.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:100;align-items:center;justify-content:center;padding:15px;overflow:hidden}
 .lightbox.open{display:flex}
-.lightbox img{max-width:95%;max-height:75vh;object-fit:contain}
-.lb-close,.lb-prev,.lb-next{position:absolute;border:0;border-radius:50%;width:44px;height:44px;font-size:25px;background:white;color:#062653}
+.lightbox img{max-width:95%;max-height:85vh;width:auto;height:auto;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;transform-origin:center center;cursor:grab}
+.lb-close,.lb-prev,.lb-next{position:absolute;border:0;border-radius:50%;width:44px;height:44px;font-size:25px;background:white;color:#062653;z-index:3}
 .lb-close{top:15px;right:15px}
 .lb-prev{left:10px;top:50%}
 .lb-next{right:10px;top:50%}
-.lb-tools{position:absolute;bottom:15px;display:flex;gap:10px}
+.lb-tools{position:absolute;bottom:15px;display:flex;gap:10px;z-index:4}
 .lb-tools button{border:0;border-radius:25px;padding:11px 17px;font-weight:bold}
 
 .floating-call{position:fixed;right:16px;bottom:18px;z-index:90;width:60px;height:60px;background:#0878ed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 16px #0005}
@@ -198,11 +199,19 @@ footer{background:#031a38;color:white;padding:25px 0;text-align:center}
 .photo-search-status{text-align:center;color:#52657d;margin:18px 0;line-height:1.5}
 .photo-search-results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .photo-result{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0002}
-.photo-result img{width:100%;height:220px;object-fit:cover;display:block}
+.photo-result img{width:100%;height:220px;object-fit:cover;display:block;cursor:zoom-in}
 .photo-result-info{padding:12px;font-size:13px;color:#52657d;line-height:1.5}
 .photo-result-info strong{color:#062653}
 .photo-result-info a{color:#0878ed;font-weight:bold}
 .photo-search-note{text-align:center;font-size:12px;color:#78879a;margin-top:18px}
+
+/* NEW HOMEPAGE SEARCH */
+.home-search{background:#f5f8fc;padding:30px 0 35px}
+.home-search .photo-search-box{background:#fff;box-shadow:0 5px 20px #06265312}
+.home-search .section-title{font-size:27px}
+.home-search .section-sub{margin-bottom:15px}
+.home-search .photo-search-form{margin-top:15px}
+.home-search .photo-search-results{margin-top:20px}
 
 @media(max-width:850px){
 .hero-grid,.address-grid{grid-template-columns:1fr}
@@ -234,6 +243,15 @@ nav a{text-align:center}
 .photo-search-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .photo-result img{height:145px}
 .photo-result-info{padding:9px;font-size:12px}
+.home-search{padding:25px 0}
+.home-search .section-title{font-size:24px}
+.lightbox{padding:5px}
+.lightbox img{max-width:98%;max-height:82vh}
+.lb-close{top:10px;right:10px}
+.lb-prev{left:5px}
+.lb-next{right:5px}
+.lb-tools{bottom:12px}
+.lb-tools button{padding:10px 13px}
 }
 </style>
 </head>
@@ -271,6 +289,34 @@ nav a{text-align:center}
 </div>
 <div class="hero-photo">
 <img src="/aluminium-glass-front.jpg" alt="Aluminium and glass work by RR Aluminium and Glass Work in Faridabad" fetchpriority="high">
+</div>
+</div>
+</section>
+
+<!-- NEW SEARCH BOX ON HOMEPAGE -->
+<section class="home-search" id="homePhotoSearch">
+<div class="wrap">
+<h2 class="section-title">Find Your Favourite Design</h2>
+<div class="goldline"></div>
+<p class="section-sub">Search aluminium, UPVC and glass designs for your home or office.</p>
+
+<div class="photo-search-box">
+<form class="photo-search-form" id="homePhotoSearchForm">
+<input class="photo-search-input" id="homePhotoSearchInput" type="search" placeholder="Search e.g. Aluminium Window, UPVC Door..." aria-label="Search designs on homepage" required>
+<button class="photo-search-btn" id="homePhotoSearchButton" type="submit">Search Designs</button>
+</form>
+
+<div class="photo-search-hints">
+<button type="button" data-query="Aluminium Window" data-search-box="home">Aluminium Window</button>
+<button type="button" data-query="UPVC Door" data-search-box="home">UPVC Door</button>
+<button type="button" data-query="Glass Partition" data-search-box="home">Glass Partition</button>
+<button type="button" data-query="Aluminium Kitchen" data-search-box="home">Aluminium Kitchen</button>
+<button type="button" data-query="Shower Cabin" data-search-box="home">Shower Cabin</button>
+<button type="button" data-query="LED Mirror" data-search-box="home">LED Mirror</button>
+</div>
+
+<p class="photo-search-status" id="homePhotoSearchStatus" aria-live="polite">Type a design name and tap Search Designs.</p>
+<div class="photo-search-results" id="homePhotoSearchResults"></div>
 </div>
 </div>
 </section>
@@ -399,7 +445,7 @@ nav a{text-align:center}
 </div>
 </section>
 
-<!-- RR PHOTO SEARCH -->
+<!-- ORIGINAL PHOTO SEARCH - KEPT IN ITS OLD PLACE -->
 <section class="photo-search" id="photoSearch">
 <div class="wrap">
 <h2 class="section-title">Find Your Favourite Design</h2>
@@ -478,6 +524,7 @@ Sector 88, Faridabad
 
 <a class="floating-call" href="tel:+917275333176" aria-label="Call RR Aluminium and Glass Work" title="Call Now">☎</a>
 
+<!-- FULL SCREEN PHOTO VIEWER -->
 <div class="lightbox" id="lightbox">
 <button class="lb-close" id="lbClose" aria-label="Close image">×</button>
 <button class="lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
@@ -606,7 +653,7 @@ galleryFiles.forEach((file,index)=>{
  gallery.appendChild(card);
 });
 
-/* RR PHOTO SEARCH API */
+/* PHOTO SEARCH API */
 
 const PHOTO_API_URL='https://billowing-paper-2b86.rkhan035780.workers.dev/search?q=';
 
@@ -616,18 +663,26 @@ const photoSearchButton=document.getElementById('photoSearchButton');
 const photoSearchStatus=document.getElementById('photoSearchStatus');
 const photoSearchResults=document.getElementById('photoSearchResults');
 
-async function searchRRPhotos(query){
+const homePhotoSearchForm=document.getElementById('homePhotoSearchForm');
+const homePhotoSearchInput=document.getElementById('homePhotoSearchInput');
+const homePhotoSearchButton=document.getElementById('homePhotoSearchButton');
+const homePhotoSearchStatus=document.getElementById('homePhotoSearchStatus');
+const homePhotoSearchResults=document.getElementById('homePhotoSearchResults');
+
+/* One search function works for both search boxes */
+
+async function searchRRPhotos(query,button,status,results){
  query=query.trim();
 
  if(!query){
-  photoSearchStatus.textContent='Please enter a design name.';
+  status.textContent='Please enter a design name.';
   return;
  }
 
- photoSearchButton.disabled=true;
- photoSearchButton.textContent='Searching...';
- photoSearchStatus.textContent='Searching for '+query+' designs...';
- photoSearchResults.replaceChildren();
+ button.disabled=true;
+ button.textContent='Searching...';
+ status.textContent='Searching for '+query+' designs...';
+ results.replaceChildren();
 
  try{
   const response=await fetch(PHOTO_API_URL+encodeURIComponent(query));
@@ -645,11 +700,11 @@ async function searchRRPhotos(query){
   const photos=Array.isArray(data.photos)?data.photos:[];
 
   if(photos.length===0){
-   photoSearchStatus.textContent='No designs found. Please try another search.';
+   status.textContent='No designs found. Please try another search.';
    return;
   }
 
-  photoSearchStatus.textContent=photos.length+' design photos found for "'+query+'".';
+  let added=0;
 
   photos.forEach(photo=>{
    const imageUrl=photo.image||photo.url||photo.urls?.regular||photo.urls?.small||photo.thumbnail||photo.thumb;
@@ -665,6 +720,11 @@ async function searchRRPhotos(query){
    image.loading='lazy';
    image.referrerPolicy='no-referrer';
 
+   /* TAP PHOTO TO OPEN FULL SCREEN */
+   image.addEventListener('click',()=>{
+    showSearchPhoto(imageUrl,query+' design inspiration');
+   });
+
    const info=document.createElement('div');
    info.className='photo-result-info';
 
@@ -673,6 +733,7 @@ async function searchRRPhotos(query){
 
    const credit=document.createElement('div');
    credit.appendChild(photographer);
+   info.appendChild(credit);
 
    const sourceUrl=photo.link||photo.source_url||photo.url_page||photo.unsplash_url;
 
@@ -682,98 +743,314 @@ async function searchRRPhotos(query){
     link.target='_blank';
     link.rel='noopener noreferrer';
     link.textContent='View source';
-    info.appendChild(credit);
     info.appendChild(link);
-   }else{
-    info.appendChild(credit);
    }
 
    card.appendChild(image);
    card.appendChild(info);
-   photoSearchResults.appendChild(card);
+   results.appendChild(card);
+   added++;
   });
 
-  if(!photoSearchResults.children.length){
-   photoSearchStatus.textContent='Photos were returned, but no usable image links were found. Please check the Worker response format.';
+  if(!added){
+   status.textContent='Photos were returned, but no usable image links were found. Please check the Worker response format.';
+  }else{
+   status.textContent=added+' design photos found for "'+query+'". Tap any photo to view full screen and zoom.';
   }
 
  }catch(error){
   console.error('RR Photo Search Error:',error);
-  photoSearchStatus.textContent='Unable to load designs right now. Please try again in a moment.';
+  status.textContent='Unable to load designs right now. Please try again in a moment.';
  }finally{
-  photoSearchButton.disabled=false;
-  photoSearchButton.textContent='Search Designs';
+  button.disabled=false;
+  button.textContent='Search Designs';
  }
 }
 
+/* ORIGINAL SEARCH BOX */
+
 photoSearchForm.addEventListener('submit',event=>{
  event.preventDefault();
- searchRRPhotos(photoSearchInput.value);
+ searchRRPhotos(
+  photoSearchInput.value,
+  photoSearchButton,
+  photoSearchStatus,
+  photoSearchResults
+ );
 });
+
+/* NEW HOMEPAGE SEARCH BOX */
+
+homePhotoSearchForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ searchRRPhotos(
+  homePhotoSearchInput.value,
+  homePhotoSearchButton,
+  homePhotoSearchStatus,
+  homePhotoSearchResults
+ );
+});
+
+/* SEARCH SUGGESTION BUTTONS */
 
 document.querySelectorAll('.photo-search-hints button').forEach(button=>{
  button.addEventListener('click',()=>{
   const query=button.dataset.query;
-  photoSearchInput.value=query;
-  searchRRPhotos(query);
+
+  if(button.dataset.searchBox==='home'){
+   homePhotoSearchInput.value=query;
+   searchRRPhotos(query,homePhotoSearchButton,homePhotoSearchStatus,homePhotoSearchResults);
+  }else{
+   photoSearchInput.value=query;
+   searchRRPhotos(query,photoSearchButton,photoSearchStatus,photoSearchResults);
+  }
  });
 });
 
-/* Image lightbox and zoom */
+/* IMAGE LIGHTBOX AND ZOOM */
 
 const photos=[...document.querySelectorAll('.service img,.work-card img')];
 const box=document.getElementById('lightbox');
 const big=document.getElementById('lbImage');
+const prevButton=document.getElementById('lbPrev');
+const nextButton=document.getElementById('lbNext');
 
-let current=0,scale=1;
+let current=0;
+let scale=1;
+let translateX=0;
+let translateY=0;
+let isSearchPhoto=false;
+
+/* Reset image position and zoom */
+
+function resetImageZoom(){
+ scale=1;
+ translateX=0;
+ translateY=0;
+ updateImageTransform();
+}
+
+function updateImageTransform(){
+ big.style.transform=
+  `translate(${translateX}px,${translateY}px) scale(${scale})`;
+}
+
+/* Open existing gallery photo */
 
 function showPhoto(i){
  current=(i+photos.length)%photos.length;
+ isSearchPhoto=false;
+
  big.src=photos[current].src;
  big.alt=photos[current].alt;
- scale=1;
- big.style.transform='scale(1)';
+
+ prevButton.style.display='block';
+ nextButton.style.display='block';
+
+ resetImageZoom();
+
  box.classList.add('open');
  document.body.style.overflow='hidden';
 }
 
+/* Open SEARCH photo in full screen */
+
+function showSearchPhoto(imageUrl,altText){
+ isSearchPhoto=true;
+
+ big.src=imageUrl;
+ big.alt=altText||'Design inspiration photo';
+
+ prevButton.style.display='none';
+ nextButton.style.display='none';
+
+ resetImageZoom();
+
+ box.classList.add('open');
+ document.body.style.overflow='hidden';
+}
+
+/* Close viewer */
+
 function closePhoto(){
  box.classList.remove('open');
  document.body.style.overflow='';
+
+ big.src='';
+ resetImageZoom();
+
+ isSearchPhoto=false;
+ prevButton.style.display='block';
+ nextButton.style.display='block';
 }
 
-photos.forEach((p,i)=>p.onclick=()=>showPhoto(i));
+/* Existing gallery photo clicks */
+
+photos.forEach((p,i)=>{
+ p.onclick=()=>showPhoto(i);
+});
 
 document.getElementById('lbClose').onclick=closePhoto;
-document.getElementById('lbPrev').onclick=()=>showPhoto(current-1);
-document.getElementById('lbNext').onclick=()=>showPhoto(current+1);
+
+prevButton.onclick=()=>{
+ if(!isSearchPhoto)showPhoto(current-1);
+};
+
+nextButton.onclick=()=>{
+ if(!isSearchPhoto)showPhoto(current+1);
+};
+
+/* Zoom buttons */
 
 document.getElementById('zoomIn').onclick=()=>{
- scale=Math.min(3,scale+.25);
- big.style.transform=`scale(${scale})`;
+ scale=Math.min(5,scale+.3);
+ updateImageTransform();
 };
 
 document.getElementById('zoomOut').onclick=()=>{
- scale=Math.max(1,scale-.25);
- big.style.transform=`scale(${scale})`;
+ scale=Math.max(1,scale-.3);
+
+ if(scale===1){
+  translateX=0;
+  translateY=0;
+ }
+
+ updateImageTransform();
 };
 
 document.getElementById('zoomReset').onclick=()=>{
- scale=1;
- big.style.transform='scale(1)';
+ resetImageZoom();
 };
+
+/* TAP OUTSIDE PHOTO TO CLOSE */
 
 box.onclick=e=>{
  if(e.target===box)closePhoto();
 };
 
+/* KEYBOARD CONTROLS */
+
 document.onkeydown=e=>{
  if(!box.classList.contains('open'))return;
+
  if(e.key==='Escape')closePhoto();
- if(e.key==='ArrowRight')showPhoto(current+1);
- if(e.key==='ArrowLeft')showPhoto(current-1);
+
+ if(!isSearchPhoto && e.key==='ArrowRight')showPhoto(current+1);
+ if(!isSearchPhoto && e.key==='ArrowLeft')showPhoto(current-1);
 };
+
+/* MOBILE PINCH ZOOM AND ONE-FINGER PHOTO MOVEMENT */
+
+let activePointers=new Map();
+let pinchStartDistance=0;
+let pinchStartScale=1;
+let dragStartX=0;
+let dragStartY=0;
+let dragOriginX=0;
+let dragOriginY=0;
+let isDragging=false;
+
+function pointerDistance(a,b){
+ const dx=a.x-b.x;
+ const dy=a.y-b.y;
+ return Math.sqrt(dx*dx+dy*dy);
+}
+
+big.addEventListener('pointerdown',e=>{
+ if(!box.classList.contains('open'))return;
+
+ e.preventDefault();
+
+ big.setPointerCapture(e.pointerId);
+
+ activePointers.set(e.pointerId,{
+  x:e.clientX,
+  y:e.clientY
+ });
+
+ if(activePointers.size===2){
+  const points=[...activePointers.values()];
+
+  pinchStartDistance=pointerDistance(points[0],points[1]);
+  pinchStartScale=scale;
+  isDragging=false;
+ }
+
+ if(activePointers.size===1 && scale>1){
+  dragStartX=e.clientX;
+  dragStartY=e.clientY;
+  dragOriginX=translateX;
+  dragOriginY=translateY;
+  isDragging=true;
+ }
+});
+
+big.addEventListener('pointermove',e=>{
+ if(!activePointers.has(e.pointerId))return;
+
+ e.preventDefault();
+
+ activePointers.set(e.pointerId,{
+  x:e.clientX,
+  y:e.clientY
+ });
+
+ if(activePointers.size===2){
+  const points=[...activePointers.values()];
+  const distance=pointerDistance(points[0],points[1]);
+
+  if(pinchStartDistance>0){
+   scale=Math.min(
+    5,
+    Math.max(1,pinchStartScale*(distance/pinchStartDistance))
+   );
+
+   if(scale===1){
+    translateX=0;
+    translateY=0;
+   }
+
+   updateImageTransform();
+  }
+
+ }else if(activePointers.size===1 && isDragging && scale>1){
+  translateX=dragOriginX+(e.clientX-dragStartX);
+  translateY=dragOriginY+(e.clientY-dragStartY);
+
+  updateImageTransform();
+ }
+});
+
+function endPointer(e){
+ activePointers.delete(e.pointerId);
+
+ if(activePointers.size<2){
+  pinchStartDistance=0;
+  pinchStartScale=scale;
+ }
+
+ if(activePointers.size===1 && scale>1){
+  const remaining=[...activePointers.values()][0];
+
+  dragStartX=remaining.x;
+  dragStartY=remaining.y;
+  dragOriginX=translateX;
+  dragOriginY=translateY;
+  isDragging=true;
+ }else{
+  isDragging=false;
+ }
+}
+
+big.addEventListener('pointerup',endPointer);
+big.addEventListener('pointercancel',endPointer);
+big.addEventListener('lostpointercapture',endPointer);
+
+/* Prevent accidental browser image dragging */
+
+big.addEventListener('dragstart',e=>e.preventDefault());
+
 </script>
 
 </body>
-  </html>
+</html>
